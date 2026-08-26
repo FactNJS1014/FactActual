@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with role and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MANAGER", "USER"] },
+        "department": { "type": "string" },
+        "position": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "timezone": { "type": "string" },
+        "twoFactorEnabled": { "type": "boolean" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Job": {
+      "title": "Job",
+      "description": "Actual job item with schedule and status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "jobNo": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+        "status": { "type": "string", "enum": ["PLANNED", "ASSIGNED", "IN_PROGRESS", "ON_HOLD", "COMPLETED", "CANCELLED"] },
+        "department": { "type": "string" },
+        "startDate": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endDate": { "type": "string" },
+        "endTime": { "type": "string" }
+      },
+      "required": ["id", "jobNo", "title", "priority", "status", "startDate"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Company operational department",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "name", "code"]
+    },
+    "JobCategory": {
+      "title": "JobCategory",
+      "description": "Job type categorization",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "color": { "type": "string" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "name", "color"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "System or job alert notification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "isRead": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "title", "message"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "System action audit log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "action": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "action", "description"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "Global application settings",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "defaultTimezone": { "type": "string" }
+      },
+      "required": ["appName"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profiles collection"
+    },
+    "/jobs/{jobId}": {
+      "schema": "Job",
+      "description": "Main job scheduling and progress collection"
+    },
+    "/departments/{deptId}": {
+      "schema": "Department",
+      "description": "Organizational departments"
+    },
+    "/jobCategories/{catId}": {
+      "schema": "JobCategory",
+      "description": "Job categories and color markers"
+    },
+    "/notifications/{notifId}": {
+      "schema": "AppNotification",
+      "description": "User alerts and email reminders"
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Security and activity audit logs"
+    },
+    "/jobHistory/{historyId}": {
+      "schema": "AuditLog",
+      "description": "Per-job change log items"
+    },
+    "/settings/{settingDoc}": {
+      "schema": "SystemSettings",
+      "description": "System settings configuration documents"
+    }
+  }
+}
